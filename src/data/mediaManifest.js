@@ -13,7 +13,7 @@ export const mediaManifest = [
     aspectRatio: '16:9',
     description: 'Lanskap Italia yang mewakili negara, bukan mobil',
     recommendedFileName: 'p01-opening-italia.jpg',
-    src: '',
+    src: '/media/P01-OPENING-ITALIA.jpeg',
     scrimStrength: 'strong',
   },
   {
@@ -57,7 +57,7 @@ export const mediaManifest = [
     posterSrc: '',
     videoSrc: '/media/video/p04-video-motor-valley.mp4',
     scrimStrength: 'strong',
-    overlayOpacity: 0.5,
+    overlayOpacity: 0.12,
   },
   {
     id: 'P04-CARD-VEHICLE',
@@ -90,7 +90,7 @@ export const mediaManifest = [
     posterSrc: '',
     videoSrc: '/media/video/p05-video-grand-prix.mp4',
     scrimStrength: 'strong',
-    overlayOpacity: 0.3,
+    overlayOpacity: 0.09,
   },
   {
     id: 'P05-TIFOSI-CARD',
@@ -113,7 +113,7 @@ export const mediaManifest = [
     posterSrc: '',
     videoSrc: '/media/video/p06-video-monza.mp4',
     scrimStrength: 'strong',
-    overlayOpacity: 0.5,
+    overlayOpacity: 0.12,
   },
   {
     id: 'P06-FUNFACT-HISTORY',
@@ -204,7 +204,7 @@ export const mediaManifest = [
     recommendedFileName: 'p08-museum-main.jpg',
     src: '/media/p08-museum-main.jpg',
     scrimStrength: 'strong',
-    overlayOpacity: 0.4,
+    overlayOpacity: 0.1,
   },
   {
     id: 'P08-GALLERY-01',
@@ -277,7 +277,7 @@ export const mediaManifest = [
     posterSrc: '',
     videoSrc: '/media/video/p10-video-road.mp4',
     scrimStrength: 'strong',
-    overlayOpacity: 0.3,
+    overlayOpacity: 0.09,
   },
 ]
 

@@ -30,7 +30,7 @@ export function PageScene({
       aria-labelledby={`${id}-title`}
     >
       <div className="page__sticky">
-        <MediaBackdrop mediaId={mediaId} side={side} priority={priority} />
+        <MediaBackdrop mediaId={mediaId} side={side} priority={priority} bare={opening} />
       </div>
 
       <div className="page__content">
