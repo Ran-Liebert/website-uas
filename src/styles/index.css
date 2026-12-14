@@ -691,6 +691,81 @@ body { caret-color: var(--color-accent); }
     padding: 24px var(--gutter) 0;
   }
   .page .page__cards--stack > * { width: 100%; }
+
+  /* ---------- HP: latar media jadi pita 16:9 di atas halaman ----------
+     Di halaman berlatar foto/video (section tanpa data-surface), teks tidak
+     lagi menumpang di atas media. Media jadi pita penuh selebar layar dengan
+     rasio aslinya (16:9), teks mengalir di bawahnya di atas latar gelap.
+     Karena rasionya sama dengan sumbernya, tidak ada bagian video yang terpotong. */
+  .page[data-surface='dark']:not(.page--opening) .page__sticky {
+    position: relative;
+    top: auto;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .page[data-surface='dark']:not(.page--opening) .page__content {
+    display: block;
+    margin-top: 0;
+    padding: 26px 0 0;
+  }
+
+  /* tepi bawah pita dilembutkan supaya menyatu dengan latar halaman */
+  .page[data-surface='dark']:not(.page--opening) .page__scrim {
+    background: linear-gradient(
+      0deg,
+      var(--color-night) 0%,
+      rgba(18, 16, 14, 0.78) 9%,
+      rgba(18, 16, 14, 0) 32%
+    );
+  }
+
+  /* elemen dekoratif: dikecilkan dan menempel pojok kanan-atas pita media,
+     jadi tidak pernah menabrak judul atau paragraf.
+     Di halaman berlatar media, sticker berada di dalam kolom teks (bukan di
+     section), jadi posisinya diangkat setinggi pita (56.25vw) ke atas layar. */
+  .sticker {
+    top: 16px !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: auto !important;
+  }
+  .page[data-surface='dark']:not(.page--opening) .page__content .sticker {
+    top: calc(-56.25vw + 14px) !important;
+  }
+  .page[data-surface='dark']:not(.page--opening) .page__content .sticker + .sticker {
+    top: calc(-56.25vw + 104px) !important;
+  }
+  .sticker--sm svg { width: 40px; }
+  .sticker--md svg { width: 58px; }
+  .sticker--lg svg { width: 70px; }
+  .sticker--xl svg { width: 86px; }
+  .sticker--dial svg { width: 86px; }
+  .monza-rotate { width: 108px; }
+  .monza-rotate svg { width: 100%; }
+
+  /* ruang kosong di bawah teks: nomor halaman tidak lagi menimpa baris terakhir.
+     max() menjaga jarak asli halaman pembuka (16svh) tetap seperti semula. */
+  .page__content { padding-bottom: max(92px, 16svh); }
+  .page .page__cards, .page .page__cards--stack { padding-bottom: 88px; }
+  .page__after { padding-bottom: 88px; }
+
+  /* nomor halaman diberi latar sendiri supaya tetap terbaca saat teks lewat di belakangnya */
+  .page-indicator {
+    bottom: 14px;
+    right: 14px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(18, 16, 14, 0.78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .page-indicator[data-surface='light'] { background: rgba(241, 233, 216, 0.82); }
+
+  /* Judul hero di HP ditampilkan utuh. Karena posisinya di dasar layar, animasi
+     buka-barisnya berhenti di tengah dan judul tampak terpotong. */
+  .page--opening .heading-line-mask { overflow: visible; }
+  .page--opening .heading-line { transform: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
