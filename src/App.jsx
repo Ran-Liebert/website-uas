@@ -252,7 +252,7 @@ export default function App() {
                 mediaId={p04Heritage.cardMediaIds[0]}
                 ratio="tall"
                 variant="plain"
-                caption="Maranello"
+                caption="Ferrari"
                 style={{ top: '15vh', right: '5vw' }}
               />
               <Card

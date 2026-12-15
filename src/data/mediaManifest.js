@@ -14,6 +14,8 @@ export const mediaManifest = [
     description: 'Lanskap Italia yang mewakili negara, bukan mobil',
     recommendedFileName: 'p01-opening-italia.jpg',
     src: '/media/P01-OPENING-ITALIA.jpeg',
+    // versi tegak untuk HP/tablet: dipakai hanya saat layar sempit DAN posisinya tegak
+    portraitSrc: '/media/P01-OPENING-ITALIA (POTRAIT).jpeg',
     scrimStrength: 'strong',
   },
   {

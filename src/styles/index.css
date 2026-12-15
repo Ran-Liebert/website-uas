@@ -58,6 +58,8 @@ body {
 ::selection { background: var(--color-accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 img, svg, video { display: block; max-width: 100%; }
+/* <picture> hanya pembungkus pemilihan sumber: jangan sampai mengubah ukuran foto */
+picture { display: contents; }
 
 /* permukaan bawaan browser ikut diwarnai: scrollbar dan caret */
 body { caret-color: var(--color-accent); }

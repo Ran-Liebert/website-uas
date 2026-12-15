@@ -10,6 +10,11 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+// Spasi dan tanda kurung di nama file harus di-encode supaya srcset terbaca utuh.
+function toSrcSetUrl(url) {
+  return url.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29')
+}
+
 export function MediaFrame({ mediaId, layout = 'card', priority = false, className = '', withPlaceholder = true }) {
   const media = getMediaById(mediaId)
   const videoRef = useRef(null)
@@ -61,14 +66,32 @@ export function MediaFrame({ mediaId, layout = 'card', priority = false, classNa
 
   return (
     <div className={className}>
+      {/* Foto dengan versi tegak: HP/tablet dalam posisi tegak memakai versi tegak,
+          layar lebar atau posisi mendatar tetap memakai foto mendatar. */}
       {posterSource ? (
-        <img
-          src={posterSource}
-          alt={media.description}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={priority ? 'high' : 'auto'}
-        />
+        media.portraitSrc ? (
+          <picture>
+            <source
+              media="(max-width: 900px) and (orientation: portrait)"
+              srcSet={toSrcSetUrl(media.portraitSrc)}
+            />
+            <img
+              src={posterSource}
+              alt={media.description}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              fetchPriority={priority ? 'high' : 'auto'}
+            />
+          </picture>
+        ) : (
+          <img
+            src={posterSource}
+            alt={media.description}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
+          />
+        )
       ) : withPlaceholder && !isVideo ? (
         <MediaPlaceholder media={media} layout={layout} />
       ) : null}
